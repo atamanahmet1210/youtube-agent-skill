@@ -63,6 +63,39 @@ because you have to say the words out loud.
 | `/yt-chapters` | Chapters from a transcript, validated against YouTube's own rules so they render. |
 | `/yt-audit` | The whole channel, ending in ONE fix rather than twenty. |
 
+## The Instagram six
+
+Same voice file, same gate: they write, you post. They read `~/.claude/instagram/voice.md`, or
+fall back to `~/.claude/youtube/voice.md`.
+
+**Kurulum / Install** — paste this into Claude:
+
+```
+https://github.com/atamanahmet1210/youtube-agent-skill
+
+Install the ig-* skills from this repo, then confirm /ig-reel works.
+```
+
+Or yourself, in a terminal:
+
+```bash
+git clone https://github.com/atamanahmet1210/youtube-agent-skill.git
+cp -r youtube-agent-skill/skills/ig-* ~/.claude/skills/
+```
+
+| command | what it does |
+| --- | --- |
+| `/ig-reel` | An idea into a Reel: three hooks for the first two seconds (sound off), shot list, `[EKRAN]` text, cover frame. |
+| `/ig-caption` | Caption and hashtags, linted by [`caption.py`](skills/ig-caption/caption.py): 125-character fold, 5-hashtag cap, bait, competing asks. |
+| `/ig-carousel` | An idea or video into 5-10 slides: the cover that stops the scroll, the last slide that earns the save. |
+| `/ig-repurpose` | A YouTube video into Reels and a carousel, using the `/yt-shorts` picking rules. |
+| `/ig-plan` | A week of Reels, carousels and Stories that fits your hours, built around your YouTube upload. |
+| `/ig-comment` | Comments and DMs triaged into five piles, replies in your voice, which three to pin. |
+
+```bash
+python3 skills/ig-caption/caption.py --text "..."   # caption linter (Turkish + English)
+```
+
 ## The six tools
 
 Every one of these runs on a clean Python 3 with no dependencies. They are the reason the skills are
